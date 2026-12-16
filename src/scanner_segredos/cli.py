@@ -4,7 +4,7 @@ import sys
 from .core import escanear, grafico_svg, relatorio_demo, resumo_texto
 from .server import PORTA, servir
 
-VERSAO = "1.0.0"
+VERSAO = "1.0.1"
 USO = f"""ARA 742 — Scanner de Segredos (portal detector de metais)
 Chaves e senhas vazadas detectadas antes do commit. Nada sai da máquina.
 

@@ -25,7 +25,7 @@ class Manipulador(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(corpo)
         elif self.path == "/api/health":
-            self._json({"ok": True, "agente": "ara742", "versao": "1.0.0", "porta": PORTA})
+            self._json({"ok": True, "agente": "ara742", "versao": "1.0.1", "porta": PORTA})
         elif self.path == "/api/demo":
             self._json(relatorio_demo())
         else:

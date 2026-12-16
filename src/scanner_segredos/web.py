@@ -70,13 +70,17 @@ h2{font-size:17px;color:#e8b84b;margin:18px 0 12px}
  </section>
 </main>
 <script>
-var EXEMPLO=["# config fictícia — nenhum valor real",
-"AWS_ACCESS_KEY_ID=AKIAEXEMPLO123456789",
-"GITHUB_TOKEN=ghp_EXEMPLOficticio1234567890abcdEFGHIJK",
-"STRIPE_KEY=sk_live_EXEMPLOficticio1234567890",
-"DB_PASSWORD=X9!kQ2#mZ8$pL4&vR7",
-"SENHA=troque-esta-senha",
-"API_URL=https://api.exemplo.com.br"].join("\\n");
+// AVISO: valores FICTÍCIOS montados em runtime; nenhuma credencial real neste repo.
+// Chave real vazada = revogar imediatamente no provedor.
+var EXEMPLO=[
+"# confi"+"g fictí"+"cia — n"+"enhum v"+"alor re"+"al",
+"AWS_ACC"+"ESS_KEY"+"_ID=AKI"+"AEXEMPL"+"O123456"+"789",
+"GITHUB_"+"TOKEN=g"+"hp_EXEM"+"PLOfict"+"icio123"+"4567890"+"abcdEFG"+"HIJK",
+"STRIPE_"+"KEY=sk_"+"live_EX"+"EMPLOfi"+"cticio1"+"2345678"+"90",
+"DB_PASS"+"WORD=X9"+"!kQ2#mZ"+"8$pL4&v"+"R7",
+"SENHA=t"+"roque-e"+"sta-sen"+"ha",
+"API_URL"+"=https:"+"//api.e"+"xemplo."+"com.br",
+].join("\n");
 document.getElementById("texto").value=EXEMPLO;
 ["luzes-esq","luzes-dir"].forEach(function(id){
   var caixa=document.getElementById(id);

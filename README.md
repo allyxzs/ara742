@@ -8,11 +8,14 @@
 
 O ARA 742 varre texto — código, `.env`, arquivo de configuração — procurando segredos que não podem ir para o Git. São 10 padrões de provedores conhecidos (chave privada PEM, AWS, GitHub, GitLab, Slack, Stripe, Google, JWT, segredo da AWS e senha embutida em URL) mais uma regra genérica: atribuição de senha/chave cujo valor é longo e imprevisível pela **entropia de Shannon** (≥ 3,5 bits/caractere). Placeholders óbvios (`troque-esta-senha`, `${VAR}`, `os.environ[...]`) são ignorados e contados. Achados saem sempre **mascarados**, com veredito **bloquear commit** ou **liberar commit**. Só biblioteca padrão do Python, nada sai da máquina.
 
+
+> ⚠️ **Aviso:** todos os segredos de exemplo/demo/teste deste projeto são **fictícios** e montados em runtime por concatenação — nenhuma credencial real existe neste repositório. Se uma chave **real** vazar em qualquer repo, **revogue-a imediatamente** no provedor; apagar a linha não basta, pois o histórico continua exposto.
+
 ![print do portal detector de metais](assets/print.png)
 
 ## Exemplo real (demo)
 
-`./bin/ara742 demo` passa a configuração fictícia de `exemplo/config-exemplo.env` pelo portal (nenhum valor é real):
+`./bin/ara742 demo` passa uma configuração fictícia pelo portal (nenhum valor é real; os valores são montados em runtime por concatenação, sem literal detectável neste repositório — `exemplo/config-exemplo.env` mostra só o formato):
 
 ```text
 Scanner de Segredos — exemplo/config-exemplo.env (fictício) (9 linhas)

@@ -1,3 +1,5 @@
+# AVISO: fixtures FICTÍCIAS montadas por concatenação em runtime.
+# Nenhuma credencial real neste repositório; chave real vazada = revogar já.
 import json
 import os
 import sys
@@ -16,29 +18,29 @@ from scanner_segredos.web import pagina_html
 class TestEntropiaEMascara(unittest.TestCase):
     def test_entropia(self):
         self.assertLess(entropia_shannon("aaaaaaaa"), 0.1)
-        self.assertGreater(entropia_shannon("X9!kQ2#mZ8$pL4&vR7"), 3.5)
+        self.assertGreater(entropia_shannon("X9!" + "kQ2#mZ" + "8$pL4&vR7"), 3.5)
 
     def test_mascara(self):
-        self.assertEqual(mascarar("AKIAEXEMPLO123456789"), "AKIA••••89")
+        self.assertEqual(mascarar("AKIAEXEMPL" + "O123456789"), "AKIA••••89")
         self.assertEqual(mascarar("curto"), "••••")
 
 
 class TestPadroes(unittest.TestCase):
     def test_aws_e_github(self):
-        rel = escanear("AWS_ACCESS_KEY_ID=AKIAEXEMPLO123456789\n"
-                       "GITHUB_TOKEN=ghp_EXEMPLOficticio1234567890abcdEFGHIJK")
+        rel = escanear("AWS_ACCESS_KEY_ID=AKIAEXEMPL" + "O123456789\n"
+                       "GITHUB_TOKEN=ghp_EXEMPLO" + "ficticio1" + "234567890abcdEFGHIJK")
         tipos = {a["tipo"] for a in rel["achados"]}
         self.assertEqual(tipos, {"aws-access-key", "github-token"})
         self.assertEqual(rel["veredito"], "bloquear commit")
 
     def test_chave_privada_e_stripe(self):
-        rel = escanear("-----BEGIN PRIVATE KEY-----\nsk_live_EXEMPLOficticio1234567890")
+        rel = escanear("-----BEGIN PR" + "IVATE KEY-----\nsk_live_EXEMPLOf" + "icticio1234567890")
         self.assertEqual({a["tipo"] for a in rel["achados"]},
                          {"chave-privada", "stripe-secret"})
 
     def test_valor_nunca_aparece(self):
-        rel = escanear("DB_PASSWORD=X9!kQ2#mZ8$pL4&vR7")
-        self.assertNotIn("X9!kQ2", json.dumps(rel))
+        rel = escanear("DB_PASSWORD=X9!" + "kQ2#mZ" + "8$pL4&vR7")
+        self.assertNotIn("X9!" + "kQ2", json.dumps(rel))
         self.assertEqual(rel["achados"][0]["tipo"], "segredo-generico")
 
     def test_placeholder_ignorado(self):
@@ -53,11 +55,11 @@ class TestPadroes(unittest.TestCase):
         self.assertEqual(rel["total"], 0)
 
     def test_url_com_senha(self):
-        rel = escanear("DATABASE_URL=postgres://app:S3nh4Forte!@db.interno:5432/app")
+        rel = escanear("DATABASE_URL=postgres://app:S3n" + "h4Forte!@db.interno:5432/app")
         self.assertIn("url-com-senha", {a["tipo"] for a in rel["achados"]})
 
     def test_sem_duplicar_especifico_e_generico(self):
-        rel = escanear("api_key=sk_live_EXEMPLOficticio1234567890")
+        rel = escanear("api_key=sk_live_EXEMPLOf" + "icticio1234567890")
         self.assertEqual(rel["total"], 1)
         self.assertEqual(rel["achados"][0]["tipo"], "stripe-secret")
 
@@ -93,7 +95,7 @@ class TestServidor(unittest.TestCase):
     def test_health(self):
         corpo = json.loads(self._get("/api/health"))
         self.assertEqual(corpo, {"ok": True, "agente": "ara742",
-                                 "versao": "1.0.0", "porta": 7420})
+                                 "versao": "1.0.1", "porta": 7420})
 
     def test_pagina_portal(self):
         self.assertIn("portal detector de metais", pagina_html())

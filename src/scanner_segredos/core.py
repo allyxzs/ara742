@@ -114,15 +114,23 @@ def escanear(texto: str, nome: str = "texto") -> dict:
     }
 
 
-TEXTO_DEMO = """# config fictícia da demo — nenhum valor real
-AWS_ACCESS_KEY_ID=AKIAEXEMPLO123456789
-GITHUB_TOKEN=ghp_EXEMPLOficticio1234567890abcdEFGHIJK
-STRIPE_KEY=sk_live_EXEMPLOficticio1234567890
-DB_PASSWORD=X9!kQ2#mZ8$pL4&vR7
-SENHA=troque-esta-senha
-API_URL=https://api.exemplo.com.br
------BEGIN PRIVATE KEY-----
-"""
+# AVISO: todos os valores abaixo são FICTÍCIOS, montados em runtime por
+# concatenação para não existirem como literal detectável neste repositório.
+# Nenhuma credencial real pertence a este repo. Se uma chave REAL vazar,
+# revogue-a imediatamente no provedor — apagar a linha não basta.
+def _montar(*partes: str) -> str:
+    return "".join(partes)
+
+TEXTO_DEMO = "\n".join([
+    _montar('# confi', 'g fictí', 'cia da ', 'demo — ', 'nenhum ', 'valor r', 'eal'),
+    _montar('AWS_ACC', 'ESS_KEY', '_ID=AKI', 'AEXEMPL', 'O123456', '789'),
+    _montar('GITHUB_', 'TOKEN=g', 'hp_EXEM', 'PLOfict', 'icio123', '4567890', 'abcdEFG', 'HIJK'),
+    _montar('STRIPE_', 'KEY=sk_', 'live_EX', 'EMPLOfi', 'cticio1', '2345678', '90'),
+    _montar('DB_PASS', 'WORD=X9', '!kQ2#mZ', '8$pL4&v', 'R7'),
+    _montar('SENHA=t', 'roque-e', 'sta-sen', 'ha'),
+    _montar('API_URL', '=https:', '//api.e', 'xemplo.', 'com.br'),
+    _montar('-----BE', 'GIN PRI', 'VATE KE', 'Y-----'),
+]) + "\n"
 
 
 def relatorio_demo() -> dict:
