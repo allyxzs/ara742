@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes, demo e gráfico
+        run: |
+          chmod +x bin/ara742
+          python -m unittest discover -s tests -v
+          ./bin/ara742 demo
+          ./bin/ara742 grafico /tmp/ara742-grafico.svg
+          diff assets/grafico.svg /tmp/ara742-grafico.svg
+          ./bin/ara742 escanear exemplo/config-exemplo.env || test $? -eq 2
